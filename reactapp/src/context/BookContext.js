@@ -1,25 +1,18 @@
-import React, { createContext, useState } from "react";
+import { createContext, useState } from 'react';
 
-const BookContext = createContext();
+export const BookContext = createContext();
 
-const BookProvider = ({ children }) => {
-  const [books, setBooks] = useState([
-    {
-      id: 1,
-      title: "React Book",
-      author: "Dan",
-      availability: "Available",
-    },
-  ]);
+export const BookProvider = ({ children }) => {
+  const [books, setBooks] = useState([]);
 
   const addBook = (book) => {
     setBooks([...books, book]);
   };
 
-  const updateAvailability = (id, status) => {
+  const updateAvailability = (id, availability) => {
     setBooks(
-      books.map((book) =>
-        book.id === id ? { ...book, availability: status } : book
+      books.map((b) =>
+        b.id === id ? { ...b, availability } : b
       )
     );
   };
@@ -30,6 +23,3 @@ const BookProvider = ({ children }) => {
     </BookContext.Provider>
   );
 };
-
-export { BookContext };
-export default BookProvider;

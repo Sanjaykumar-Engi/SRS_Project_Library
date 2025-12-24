@@ -1,46 +1,28 @@
-import React, { useState, useContext } from "react";
-import { BookContext } from "../context/BookContext";
-import { useHistory } from "react-router-dom";
+import { useContext, useState } from 'react';
+import { BookContext } from '../context/BookContext';
+import { useNavigate } from 'react-router-dom';
 
-const AddBook = () => {
+export default function AddBook() {
   const { addBook } = useContext(BookContext);
-  const history = useHistory();
+  const navigate = useNavigate();
+  const [title, setTitle] = useState('');
+  const [author, setAuthor] = useState('');
 
-  const [title, setTitle] = useState("");
-  const [author, setAuthor] = useState("");
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
+  const submit = () => {
     addBook({
       id: Date.now(),
       title,
       author,
-      availability: "Available",
+      availability: 'Available'
     });
-
-    history.push("/");
+    navigate('/');
   };
 
   return (
     <div>
-      <h2>Add Book</h2>
-
-      <label>Book Title</label>
-      <input
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-      />
-
-      <label>Author</label>
-      <input
-        value={author}
-        onChange={(e) => setAuthor(e.target.value)}
-      />
-
-      <button onClick={handleSubmit}>Submit</button>
+      <input placeholder="Book Title" value={title} onChange={(e) => setTitle(e.target.value)} />
+      <input placeholder="Author" value={author} onChange={(e) => setAuthor(e.target.value)} />
+      <button onClick={submit}>Submit</button>
     </div>
   );
-};
-
-export default AddBook;
+}

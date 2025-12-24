@@ -1,27 +1,17 @@
-import React, { useContext } from "react";
-import { BookContext } from "../context/BookContext";
-import { Link } from "react-router-dom";
+import { useContext } from 'react';
+import { BookContext } from '../context/BookContext';
+import { Link } from 'react-router-dom';
 
-const BookList = () => {
+export default function BookList() {
   const { books } = useContext(BookContext);
 
   return (
     <div>
-      <h2>Book List</h2>
-
-      <Link to="/add">
-        <button>Add Book</button>
-      </Link>
-
       {books.map((book) => (
-        <div key={book.id}>
-          <Link to={`/book/${book.id}`}>
-            {book.title} - {book.availability}
-          </Link>
-        </div>
+        <Link key={book.id} to={`/book/${book.id}`}>
+          <p>{book.title}</p>
+        </Link>
       ))}
     </div>
   );
-};
-
-export default BookList;
+}

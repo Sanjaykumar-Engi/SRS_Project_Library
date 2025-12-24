@@ -1,25 +1,20 @@
-import React from "react";
-import { BrowserRouter, Switch, Route } from "react-router-dom";
-import BookProvider from "./context/BookContext";
+import { Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import BookList from './components/BookList';
+import AddBook from './components/AddBook';
+import BookDetails from './components/BookDetails';
+import UpdateAvailability from './components/UpdateAvailability';
 
-import BookList from "./components/BookList";
-import AddBook from "./components/AddBook";
-import BookDetails from "./components/BookDetails";
-import UpdateAvailability from "./components/UpdateAvailability";
-
-function App() {
+export default function App() {
   return (
-    <BookProvider>
-      <BrowserRouter>
-        <Switch>
-          <Route exact path="/" component={BookList} />
-          <Route path="/add" component={AddBook} />
-          <Route path="/book/:id" component={BookDetails} />
-          <Route path="/update/:id" component={UpdateAvailability} />
-        </Switch>
-      </BrowserRouter>
-    </BookProvider>
+    <>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<BookList />} />
+        <Route path="/add" element={<AddBook />} />
+        <Route path="/book/:id" element={<BookDetails />} />
+        <Route path="/update/:id" element={<UpdateAvailability />} />
+      </Routes>
+    </>
   );
 }
-
-export default App;
